@@ -1,0 +1,67 @@
+{
+  "session": {
+    "id": "demo-review-id",
+    "title": "Coastal waypoints",
+    "status": "suspended",
+    "parentId": null,
+    "harnessId": "v1",
+    "transcriptRevision": 0,
+    "createdAt": "2024-01-01T00:00:29.000Z",
+    "readAt": "2024-01-01T00:00:29.000Z",
+    "updatedAt": "2024-01-01T00:00:38.000Z",
+    "model": {
+      "provider": "claude-code",
+      "modelId": "claude-haiku-5-5",
+      "thinkingLevel": "low",
+      "speed": "standard"
+    },
+    "permissionMode": "guard",
+    "archivedAt": null,
+    "browserBinding": {
+      "profileId": "demo-profile-id",
+      "browserMode": "default"
+    },
+    "suspension": {
+      "id": "ask:demo-question-tool:0",
+      "toolCallId": "demo-question-tool",
+      "kind": "ask-user-question",
+      "request": {
+        "questions": [
+          {
+            "header": "route",
+            "question": "Pick one",
+            "options": [
+              {
+                "label": "Alpha"
+              },
+              {
+                "label": "Beta"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "resolve": {
+    "accountId": 0,
+    "sessionId": "demo-review-id",
+    "toolCallId": "demo-question-tool",
+    "suspensionId": "ask:demo-question-tool:0",
+    "response": {
+      "answers": [
+        {
+          "header": "route",
+          "answer": "Alpha"
+        }
+      ]
+    }
+  },
+  "reject": {
+    "accountId": 0,
+    "sessionId": "demo-review-id",
+    "toolCallId": "demo-question-tool",
+    "suspensionId": "ask:demo-question-tool:0",
+    "error": "Dismissed from aside-pocket"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "service": "aside-daemon",
+  "version": "0.0.0-fake",
+  "ready": true,
+  "status": "idle",
+  "runningSessionCount": 0
+}

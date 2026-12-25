@@ -1,0 +1,13 @@
+{
+  "id": "demo-child-id",
+  "title": "Check sample waypoints",
+  "parentId": "demo-parent-id",
+  "status": "idle",
+  "updatedAt": "2024-01-01T00:00:33.000Z",
+  "model": {
+    "provider": "claude-code",
+    "modelId": "claude-haiku-5-5",
+    "thinkingLevel": "low",
+    "speed": "standard"
+  }
+}

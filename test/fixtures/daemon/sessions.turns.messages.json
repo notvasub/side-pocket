@@ -1,0 +1,101 @@
+{
+  "revision": 0,
+  "bodyVersion": 12,
+  "nextCursor": null,
+  "messages": [
+    {
+      "id": "demo-user-first",
+      "role": "user",
+      "content": "Compare the coastal routes.",
+      "timestamp": 1704067200500
+    },
+    {
+      "id": "demo-first-answer",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "toolCall",
+          "id": "demo-transcript-tool",
+          "name": "repl",
+          "arguments": {
+            "label": "openTab",
+            "mock": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "Checking the sample route."
+        }
+      ],
+      "timestamp": 1704067200391
+    },
+    {
+      "id": "demo-tool-fail",
+      "role": "toolResult",
+      "content": "A synthetic route note",
+      "timestamp": 1704067200500,
+      "toolCallId": "demo-transcript-tool",
+      "isError": true
+    },
+    {
+      "id": "demo-tool-next",
+      "role": "toolResult",
+      "content": "The alternate route is available.",
+      "timestamp": 1704067200500,
+      "toolCallId": "demo-tool-next"
+    },
+    {
+      "id": "demo-user-second",
+      "role": "user",
+      "content": "What if it rains?",
+      "timestamp": 1704067200500
+    },
+    {
+      "id": "demo-second-answer",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Compare the example conditions"
+        },
+        {
+          "type": "text",
+          "text": "A synthetic route note"
+        }
+      ],
+      "timestamp": 1704067200500
+    },
+    {
+      "id": "demo-tool-three",
+      "role": "toolResult",
+      "content": "Museum is open",
+      "timestamp": 1704067200500,
+      "toolCallId": "demo-tool-three"
+    },
+    {
+      "id": "demo-tool-four",
+      "role": "toolResult",
+      "content": "The bus is on schedule",
+      "timestamp": 1704067200500,
+      "toolCallId": "demo-tool-four"
+    },
+    {
+      "id": "demo-system",
+      "role": "system",
+      "content": "A synthetic system event",
+      "timestamp": 1704067200500
+    },
+    {
+      "id": "demo-lifecycle",
+      "role": "turn-lifecycle",
+      "content": [],
+      "timestamp": 1704067200500
+    },
+    {
+      "id": "demo-final",
+      "role": "assistant",
+      "content": "A synthetic route note",
+      "timestamp": 1704067200500
+    }
+  ]
+}

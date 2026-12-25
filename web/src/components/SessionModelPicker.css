@@ -1,0 +1,15 @@
+.session-model-sheet .sheet__footer {
+  padding-block: 10px calc(16px + var(--safe-bottom));
+}
+.session-model-sheet .sheet__body { padding-block: 5px 10px; }
+.session-model-controls { display: grid; gap: 12px; padding-inline: 1px; }
+.session-model-controls__meta { margin: 0; color: var(--color-text-3); font-size: var(--type-meta); overflow-wrap: anywhere; }
+.session-model-controls__meta strong { font-weight: var(--weight-ui); color: var(--color-text); }
+.session-model-controls .new-session-models { max-height: min(42dvh, 320px); }
+.model-controls__provider { display: block; margin-top: 2px; color: var(--color-text-3); font-size: var(--type-time); font-weight: var(--weight-regular); }
+.session-model-controls .new-session-model:has(:disabled) { cursor: default; }
+.session-model-controls .new-session-model input:disabled { cursor: default; }
+@media (max-height: 480px) {
+  .session-model-sheet .sheet__body, .session-model-sheet .sheet__footer { padding-block-start: 3px; }
+  .session-model-controls { gap: 5px; }
+}

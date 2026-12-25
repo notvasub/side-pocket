@@ -1,0 +1,18 @@
+{
+  "transcriptRevision": 0,
+  "nextCursor": null,
+  "turns": [
+    {
+      "id": "demo-turn",
+      "startedAt": 1704067200383,
+      "finishedAt": 1704067208489,
+      "status": "completed",
+      "finalMessage": {
+        "id": "demo-final",
+        "role": "assistant",
+        "content": "A synthetic route note",
+        "timestamp": 1704067200500
+      }
+    }
+  ]
+}

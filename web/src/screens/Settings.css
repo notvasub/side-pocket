@@ -1,0 +1,178 @@
+/* Settings screen. Tokens only. */
+
+.settings__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding-bottom: calc(var(--space-7) + var(--safe-bottom));
+}
+
+/* Sections: compact title, inset rows, optional footnote. */
+
+.st-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.st-section__title {
+  margin: 0;
+  padding: 0;
+  font: var(--weight-regular) var(--type-meta)/1.3 var(--font-sans);
+  font-variation-settings: var(--font-body-cut);
+  letter-spacing: -.018em;
+  color: var(--color-text);
+}
+
+.st-section__footer {
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+}
+
+.st-group {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.st-group > * + * {
+  border-top: 1px solid var(--color-separator);
+}
+
+/* Label / value rows */
+
+.st-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 50px;
+  padding: var(--space-3) var(--panel-inset);
+}
+
+.st-row--center {
+  justify-content: center;
+}
+
+.st-row__label {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.st-row__value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.st-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-unknown);
+}
+
+.st-row__value--ok .st-dot {
+  background: var(--color-signal);
+}
+
+.st-row__value--warn .st-dot {
+  background: var(--color-warning);
+}
+
+.st-row__value--bad {
+  color: var(--color-danger);
+}
+
+.st-row__value--bad .st-dot {
+  background: var(--color-danger);
+}
+
+/* Notification copy and actions */
+
+.st-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--panel-inset);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-2);
+}
+
+.st-note p {
+  margin: 0;
+}
+
+.st-note .st-note__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.st-action {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--panel-inset);
+}
+
+.st-action__text {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-2);
+}
+
+/* Sign-out confirm sheet */
+
+.st-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.st-confirm p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-2);
+}
+
+.st-confirm__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.appearance { border: 0; padding: 0; min-inline-size: 0; }
+.appearance__options { display: flex; margin-top: var(--space-3); border: 1px solid var(--color-border-strong); border-radius: 3px; }
+.appearance__options label { position: relative; flex: 1; min-width: 0; }
+.appearance__options label + label { border-left: 1px solid var(--color-border-strong); }
+.appearance__options input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.appearance__options span { display: grid; place-items: center; min-height: var(--tap); font-size: var(--text-sm); }
+.appearance__options input:checked + span { background: var(--action-tint); color: var(--action-ink); font-weight: var(--weight-ui); box-shadow: inset 0 -2px var(--color-blue); }
+.appearance__options input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* Signing out is rarely needed here. Reserve the filled danger button for
+   confirmation, not the first step. */
+.st-sign-out {
+  align-self: flex-start;
+  color: var(--color-danger);
+  border-color: var(--color-border-strong);
+}
+.st-sign-out:active:not(:disabled) {
+  background: var(--color-danger-soft);
+}

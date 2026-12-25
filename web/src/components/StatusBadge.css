@@ -1,0 +1,64 @@
+/* Styles for components/StatusBadge.tsx. Tokens only. */
+
+.status-badge {
+  --badge-color: var(--status-unknown);
+  --badge-soft: var(--status-unknown-soft);
+  --badge-dot: var(--badge-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 21px;
+  padding: 0 var(--space-2) 0 7px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--badge-color) 18%, transparent);
+  background: var(--badge-soft);
+  color: var(--badge-color);
+  font-size: var(--type-meta);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-badge__dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--badge-dot);
+  flex-shrink: 0;
+}
+
+.status-badge--idle {
+  --badge-color: var(--status-idle);
+  --badge-soft: var(--status-idle-soft);
+}
+.status-badge--running {
+  --badge-color: var(--status-running);
+  --badge-dot: var(--color-signal);
+  --badge-soft: var(--status-running-soft);
+}
+.status-badge--suspended {
+  --badge-color: var(--status-suspended);
+  --badge-dot: var(--signal-warning);
+  --badge-soft: var(--status-suspended-soft);
+}
+.status-badge--errored {
+  --badge-color: var(--status-errored);
+  --badge-dot: var(--signal-error);
+  --badge-soft: var(--status-errored-soft);
+}
+.status-badge--interrupted {
+  --badge-color: var(--status-interrupted);
+  --badge-soft: var(--status-interrupted-soft);
+}
+.status-badge--aborted {
+  --badge-color: var(--status-aborted);
+  --badge-soft: var(--status-aborted-soft);
+}
+.status-badge--unknown {
+  --badge-color: var(--status-unknown);
+  --badge-soft: var(--status-unknown-soft);
+  --badge-dot: var(--badge-color);
+}

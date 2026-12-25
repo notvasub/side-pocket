@@ -1,0 +1,3 @@
+{"op":"hello"}
+{"op":"event","name":"session:updated","data":{"sessionId":"demo-parent-id","session":{"id":"demo-parent-id","title":"Coastal waypoints","status":"idle","parentId":null,"harnessId":"v1","transcriptRevision":0,"createdAt":"2024-01-01T00:00:29.000Z","readAt":"2024-01-01T00:00:29.000Z","updatedAt":"2024-01-01T00:00:38.000Z","model":{"provider":"claude-code","modelId":"claude-haiku-5-5","thinkingLevel":"low","speed":"standard"},"permissionMode":"full-access","archivedAt":null}}}
+{"op":"event","name":"session:status-changed","data":{"sessionId":"demo-parent-id","from":"idle","to":"running"}}

@@ -1,0 +1,65 @@
+{
+  "session": {
+    "id": "demo-review-id",
+    "title": "Coastal waypoints",
+    "status": "suspended",
+    "parentId": null,
+    "harnessId": "v1",
+    "transcriptRevision": 0,
+    "createdAt": "2024-01-01T00:00:29.000Z",
+    "readAt": "2024-01-01T00:00:29.000Z",
+    "updatedAt": "2024-01-01T00:00:38.000Z",
+    "model": {
+      "provider": "claude-code",
+      "modelId": "claude-haiku-5-5",
+      "thinkingLevel": "low",
+      "speed": "standard"
+    },
+    "permissionMode": "guard",
+    "archivedAt": null,
+    "browserBinding": {
+      "profileId": "demo-profile-id",
+      "browserMode": "default"
+    },
+    "activeTabTargetId": "demo-browser-tab",
+    "suspension": {
+      "id": "park:demo-approval-tool:0",
+      "toolCallId": "demo-approval-tool",
+      "kind": "approval",
+      "request": {
+        "scope": {
+          "type": "file",
+          "mode": "write",
+          "path": "/tmp/synthetic-route-note.txt"
+        }
+      }
+    }
+  },
+  "resolve": {
+    "accountId": 0,
+    "sessionId": "demo-review-id",
+    "toolCallId": "demo-approval-tool",
+    "suspensionId": "park:demo-approval-tool:0",
+    "response": {
+      "verdict": "allow",
+      "always": false
+    }
+  },
+  "resolveDeny": {
+    "accountId": 0,
+    "sessionId": "demo-review-id",
+    "toolCallId": "demo-approval-tool",
+    "suspensionId": "park:demo-approval-tool:0",
+    "response": {
+      "verdict": "deny",
+      "always": false
+    }
+  },
+  "reject": {
+    "accountId": 0,
+    "sessionId": "demo-review-id",
+    "toolCallId": "demo-approval-tool",
+    "suspensionId": "park:demo-approval-tool:0",
+    "error": "Dismissed from aside-pocket"
+  }
+}

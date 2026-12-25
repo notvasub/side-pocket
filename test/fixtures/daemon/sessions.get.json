@@ -1,0 +1,39 @@
+{
+  "id": "demo-parent-id",
+  "title": "Coastal waypoints",
+  "status": "idle",
+  "parentId": null,
+  "harnessId": "v1",
+  "transcriptRevision": 0,
+  "createdAt": "2024-01-01T00:00:29.000Z",
+  "readAt": "2024-01-01T00:00:29.000Z",
+  "updatedAt": "2024-01-01T00:00:38.000Z",
+  "model": {
+    "provider": "claude-code",
+    "modelId": "claude-haiku-5-5",
+    "thinkingLevel": "low",
+    "speed": "standard"
+  },
+  "permissionMode": "full-access",
+  "archivedAt": null,
+  "queuedMessages": [],
+  "steeringMessages": [],
+  "toolState": {
+    "subagent": {
+      "subagents": [
+        {
+          "sessionId": "demo-child-id",
+          "description": "Check sample waypoints",
+          "model": {
+            "provider": "claude-code",
+            "modelId": "claude-haiku-5-5",
+            "thinkingLevel": "low",
+            "speed": "standard"
+          },
+          "isRunning": false,
+          "isBackground": true
+        }
+      ]
+    }
+  }
+}

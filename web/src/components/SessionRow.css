@@ -1,0 +1,41 @@
+.session-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 64px;
+  padding: 16px 1px;
+  border-radius: 8px;
+  color: var(--color-text);
+}
+.session-row:active { background: var(--color-press); }
+.session-row__dot { display: block; flex: 0 0 6px; height: 6px; margin-top: 7px; border-radius: 50%; }
+/* Aside returns to idle after finishing a turn; do not turn failures, pauses
+   or unknown outcomes blue or repurpose the independent device online color. */
+.session-row[data-run-state='running'] .session-row__dot { background: light-dark(#c45113, #ff9248); }
+.session-row[data-run-state='idle'] .session-row__dot { background: var(--color-blue); }
+.session-row[data-run-state='suspended'] .session-row__dot { background: var(--signal-warning); }
+.session-row[data-run-state='errored'] .session-row__dot { background: var(--signal-error); }
+.session-row[data-run-state='interrupted'] .session-row__dot,
+.session-row[data-run-state='aborted'] .session-row__dot,
+.session-row[data-run-state='unknown'] .session-row__dot { background: var(--color-text-3); }
+.session-row--unread .session-row__title { font-weight: var(--weight-medium); }
+.session-row__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.session-row__title {
+  min-width: 0;
+  font-size: var(--type-title);
+  font-weight: var(--weight-ui);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.session-row__time { flex: none; font-size: var(--type-time); color: var(--color-text-3); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.session-row__meta { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: var(--type-meta); color: var(--color-text-2); }
+.session-row__meta .status-badge { padding: 0; background: none; box-shadow: none; font-size: inherit; font-weight: 400; height: auto; line-height: inherit; }
+.session-row__meta .status-badge__dot { display: none; }
+.session-row__meta :is(.status-badge--idle, .status-badge--running) { color: var(--color-text-2); }
+.session-row__meta .status-badge + span::before { content: '·'; margin-inline-end: 5px; }
+.session-row__subagents { white-space: nowrap; }
+.session-row__model { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.session-row__subagents + .session-row__model::before { content: '·'; margin-inline-end: 5px; }
+@media (hover: hover) { .session-row:hover { background: var(--color-press); } }

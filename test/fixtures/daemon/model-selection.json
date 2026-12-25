@@ -1,0 +1,6 @@
+{
+  "provider": "claude-code",
+  "modelId": "claude-haiku-5-5",
+  "thinkingLevel": "low",
+  "speed": "standard"
+}

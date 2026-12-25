@@ -1,0 +1,67 @@
+.sessions__header { position: sticky; top: 0; z-index: 18; background: var(--color-bg); }
+.sessions .topbar { position: static; border-bottom: 0; }
+.sessions .topbar__inner { min-height: 60px; }
+.pocket-wordmark { display: inline-flex; align-items: center; gap: 8px; font-size: var(--type-app); font-weight: var(--weight-heading); font-variation-settings: var(--font-heading-cut); }
+.sessions__search {
+  position: relative;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 1px var(--gutter) 9px;
+}
+.sessions__search svg { position: absolute; inset-inline-start: calc(var(--gutter) + 12px); top: 14px; color: var(--color-text-3); pointer-events: none; }
+.sessions .sessions__search input[type='search'] {
+  min-height: var(--tap);
+  padding: 8px 12px 8px 40px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.sessions__search input::placeholder { font-size: var(--text-sm); }
+.sessions__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 22px var(--gutter) 12px;
+}
+.sessions__group + .sessions__group { margin-top: 28px; }
+.sessions__group h2 { color: var(--color-text-2); font-size: var(--type-meta); font-weight: var(--weight-regular); font-variation-settings: var(--font-body-cut); margin-bottom: 4px; }
+.sessions__list { list-style: none; padding: 0; }
+.sessions__item { border-bottom: 1px solid var(--color-separator); }
+.sessions__loading { align-self: center; padding: var(--space-7) 0; }
+.sessions .empty { padding: 12px 0; }
+.sessions__nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 5px var(--gutter) calc(12px + var(--safe-bottom));
+  background: var(--color-bg);
+}
+.sessions__nav a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-height: 48px;
+  min-width: 61px;
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+}
+.sessions__nav a[aria-current='page'] { color: var(--color-text); }
+.sessions__nav button { width: 50px; height: 50px; }
+@media (max-height: 510px) {
+  .sessions .topbar__inner { min-height: 52px; padding-block: 4px; }
+  .sessions__body { padding-block: 5px; }
+  .sessions__nav { padding-bottom: max(6px, var(--safe-bottom)); }
+  .sessions__group + .sessions__group { margin-top: 13px; }
+}

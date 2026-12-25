@@ -1,0 +1,49 @@
+.subagents-view {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 19px var(--gutter) calc(16px + var(--safe-bottom));
+}
+.subagents__loading, .subagents__refreshing { display: flex; justify-content: center; padding-block: 8px; }
+.subagents__error { margin-bottom: var(--space-3); }
+.subagents { list-style: none; padding: 0; }
+.subagent { border-bottom: 1px solid var(--color-separator); }
+.subagent__open {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 2px;
+  text-align: left;
+}
+.subagent__open:active { background: var(--color-press); }
+.subagent__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.subagent__title, .subagent__meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subagent__title { font-size: var(--type-title); font-weight: var(--weight-ui); }
+.subagent__meta { font-size: var(--type-meta); color: var(--color-text-2); }
+.subagent__chevron { color: var(--color-text-3); }
+.subagent .status-badge, .agent-detail-sheet .status-badge { background: none; box-shadow: none; color: var(--color-text-2); padding: 0; font-weight: 400; }
+.subagent .status-badge__dot, .agent-detail-sheet .status-badge__dot { color: var(--badge-color); }
+.subagent .status-badge--running .status-badge__dot, .agent-detail-sheet .status-badge--running .status-badge__dot { color: var(--color-signal); }
+.agent-detail-sheet .sheet__title { overflow-wrap: anywhere; font-size: var(--type-screen); }
+.agent-detail-sheet__body { display: grid; gap: 12px; min-height: 64px; overflow-wrap: anywhere; font-size: var(--type-prose); }
+.agent-detail-sheet__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; font-size: var(--type-meta); color: var(--color-text-2); }
+.agent-detail-sheet__actions { display: flex; gap: 10px; }
+.agent-detail-sheet__actions .btn--secondary { flex-basis: 38%; }
+
+.sheet-root:has(.agent-detail-sheet) .sheet-backdrop {
+  background: light-dark(rgb(20 25 35 / .025), rgb(0 0 0 / .09));
+}
+.agent-detail-sheet {
+  min-height: min(288px, calc(100dvh - var(--safe-top) - 12px));
+  box-shadow: var(--shadow-drawer);
+}
+.agent-detail-sheet__head { display: flex; align-items: center; gap: 12px; }
+.agent-detail-sheet__head > span:first-child { min-width: 0; }
+.agent-detail-sheet__head > :last-child { flex: none; }
+.agent-detail-sheet .sheet__footer { border-top: 0; }
+.agent-detail-sheet .sheet__header .icon-btn--tinted::after,
+.new-session-sheet .sheet__header .icon-btn--tinted::after { background: none; }

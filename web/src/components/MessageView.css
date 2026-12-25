@@ -1,0 +1,218 @@
+/* Styles for components/MessageView.tsx. Tokens only. */
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.msg__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* User: right-aligned bubble. */
+.msg--user {
+  align-items: flex-end;
+}
+
+.msg--user .msg__body {
+  max-width: min(89%, 58ch);
+  padding: 10px 13px;
+  border-radius: var(--radius-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-bubble);
+  color: var(--color-text);
+}
+
+.msg__time { padding: 5px 2px 0; color: var(--color-text-3); font-size: var(--type-time); }
+.msg__plain {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--type-prose);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+}
+
+.msg--system .msg__body,
+.msg--other .msg__body {
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+
+.msg__note {
+  align-self: flex-start;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  font-size: var(--text-xs);
+}
+
+/* --- Thinking -------------------------------------------------------------- */
+.thinking {
+  border-left: 2px solid var(--color-border-strong);
+  padding-left: var(--space-3);
+}
+
+.thinking__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+  font-style: italic;
+}
+
+.thinking__summary::-webkit-details-marker {
+  display: none;
+}
+
+.thinking__chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast) ease;
+}
+
+.thinking[open] .thinking__chevron {
+  transform: rotate(45deg);
+}
+
+.thinking__body {
+  padding-bottom: var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* --- Markdown -------------------------------------------------------------- */
+.md {
+  min-width: 0;
+  max-width: 69ch;
+  font-size: var(--type-prose);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.md > * + * {
+  margin-top: var(--space-3);
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  margin-top: var(--space-5);
+  font-size: var(--type-prose);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.md h1 {
+  font-size: 1.0625rem;
+}
+
+.md > :first-child {
+  margin-top: 0;
+}
+
+.md ul,
+.md ol {
+  padding-left: 1.4em;
+}
+
+.md li + li {
+  margin-top: var(--space-1);
+}
+
+.md li > ul,
+.md li > ol {
+  margin-top: var(--space-1);
+}
+
+.md a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.md blockquote {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-border-strong);
+  color: var(--color-text-2);
+}
+
+.md hr {
+  border: 0;
+  border-top: 0.5px solid var(--color-border-strong);
+}
+
+.md :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--color-surface-2);
+  font-size: 0.86em;
+}
+
+.md pre {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.md pre code {
+  font-size: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.md__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.md table {
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.md th,
+.md td {
+  padding: var(--space-1) var(--space-3);
+  border: 0.5px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+
+.md th {
+  background: var(--color-surface-2);
+  font-weight: var(--weight-semibold);
+}
+
+.md input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin-right: var(--space-1);
+  vertical-align: -2px;
+}

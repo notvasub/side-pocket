@@ -1,0 +1,116 @@
+/* Styles for components/ToolCallView.tsx. Tokens only. */
+
+.tool {
+  border-bottom: 1px solid var(--color-separator);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.tool__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 2px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-size: var(--text-sm);
+}
+
+.tool__summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool__summary:active {
+  background: var(--color-press);
+}
+
+.tool__icon {
+  display: flex;
+  color: var(--color-text-3);
+}
+
+.tool__name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tool__status {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: var(--type-meta);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-3);
+}
+
+.tool--running .tool__status {
+  color: var(--status-running);
+}
+
+.tool--error .tool__status {
+  color: var(--color-danger);
+}
+
+.tool--error {
+  border-color: color-mix(in srgb, var(--color-danger) 30%, transparent);
+}
+
+.tool__chevron {
+  width: 8px;
+  height: 8px;
+  margin: 0 2px 0 var(--space-1);
+  border-right: 1.75px solid var(--color-text-3);
+  border-bottom: 1.75px solid var(--color-text-3);
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast) ease;
+  flex-shrink: 0;
+}
+
+.tool[open] .tool__chevron {
+  transform: rotate(45deg);
+}
+
+.tool__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-3) var(--space-3);
+  border-top: 0.5px solid var(--color-separator);
+}
+
+.tool__section-label {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--type-meta);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tool__pre {
+  margin: 0;
+  max-height: 260px;
+  overflow: auto;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  font-size: 12.5px;
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tool__empty {
+  padding-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-3);
+}

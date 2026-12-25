@@ -1,0 +1,84 @@
+/* Quiet iOS motion: animate presentation only, never the layout or scroll position. */
+.sheet-root--quiet .sheet { animation: quiet-sheet-in 180ms var(--ease-out) both; }
+.sheet-root--quiet .sheet-backdrop { animation: quiet-scrim-in 180ms ease-out both; }
+.sheet-root--quiet-exit .sheet { animation: quiet-sheet-out 150ms cubic-bezier(.35,0,.85,.65) both; pointer-events: none; }
+.sheet-root--quiet-exit .sheet-backdrop { animation: quiet-scrim-out 150ms ease-in both; }
+
+.workspace[data-quiet-route='forward'] .session__body > .transcript {
+  animation: quiet-forward 180ms var(--ease-out) both;
+}
+.workspace[data-quiet-route='back'] .sessions__body {
+  animation: quiet-back 180ms var(--ease-out) both;
+}
+.workspace[data-quiet-route='detail'] .session__body > .transcript,
+.workspace[data-quiet-route='detail'] .browser__body,
+.workspace[data-quiet-route='detail'] .settings__body {
+  animation: quiet-scrim-in 160ms ease-out both;
+}
+
+/* Tint only: buttons never shift under a finger, and opacity is the only
+   animated property. A fast tap still confirms for a moment after release. */
+:where([data-quiet-tap]) { position: relative; }
+[data-quiet-tap]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: light-dark(rgb(0 97 204 / .15), rgb(97 170 255 / .24));
+  opacity: 0;
+  transition: opacity 150ms var(--ease-out);
+  pointer-events: none;
+}
+:is(.btn--primary, .icon-btn--filled, .composer__send, .btn--danger)[data-quiet-tap]::before {
+  background: light-dark(rgb(255 255 255 / .25), rgb(0 0 0 / .22));
+}
+:is(.session-tabs a, .sessions__nav a, .new-session-model, summary, .new-session-options__toggle)[data-quiet-tap]::before {
+  inset: 2px 3px;
+  border-radius: 9px;
+}
+[data-quiet-tap='pressed']::before { opacity: 1; transition: none; }
+.sheet-root--quiet .new-session-model__tick {
+  visibility: visible; opacity: 0; transform: translateX(-2px) scale(.93);
+  transition: opacity 110ms ease-out, transform 150ms var(--ease-out);
+}
+.sheet-root--quiet .new-session-model input:checked ~ .new-session-model__tick { opacity: 1; transform: none; }
+
+@keyframes quiet-sheet-in { from { transform: translateY(10px); opacity: .96; } to { transform: none; opacity: 1; } }
+@keyframes quiet-sheet-out { from { transform: var(--quiet-from-transform, translateY(0px)); opacity: var(--quiet-from-opacity, 1); } to { transform: translateY(12px); opacity: 0; } }
+@keyframes quiet-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes quiet-scrim-out { from { opacity: var(--quiet-from-scrim, 1); } to { opacity: 0; } }
+@keyframes quiet-forward { from { transform: translateX(7px); opacity: .91; } to { transform: none; opacity: 1; } }
+@keyframes quiet-back { from { transform: translateX(-7px); opacity: .91; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-quiet-tap]::before { display: none; }
+  .sheet-root--quiet .new-session-model__tick { transform: none; }
+}
+
+/* Compact Home owns vertical scrolling only. The search field, sheets,
+   tablet rail, browser controls and system gestures keep their own behavior. */
+.workspace[data-layout='compact'][data-view='sessions'] .sessions {
+  overflow-x: clip;
+}
+.workspace[data-layout='compact'][data-view='sessions'] .sessions__body {
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-x: none;
+}
+
+
+/* The indicator is measured against the actual label, including agent counts.
+   It is absolutely positioned, so moving it never resizes the tab rail. */
+.session-tabs { position: relative; touch-action: pan-y pinch-zoom; }
+.session-tabs__quiet-line { display: none; }
+.session-tabs[data-quiet-line='ready'] a[aria-current='page'] > span { border-bottom-color: transparent; }
+.session-tabs[data-quiet-line='ready'] .session-tabs__quiet-line {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-blue);
+  pointer-events: none;
+}
+
+/* Browser retains its status badge without moving the common tab baseline. */
+.browser__head .topbar__subtitle { margin-block-start: 2px; }

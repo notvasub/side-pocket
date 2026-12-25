@@ -1,0 +1,51 @@
+{
+  "name": "aside-pocket",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "aside-pocket": "dist/server/bin/aside-pocket.js"
+  },
+  "scripts": {
+    "dev:server": "tsx watch bin/aside-pocket.ts start",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "tsc -p tsconfig.server.json && vite build --config web/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node dist/server/bin/aside-pocket.js start"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.13",
+    "hono": "5.0.4",
+    "qrcode-terminal": "0.12.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "sharp": "0.35.6",
+    "web-push": "4.0.0",
+    "ws": "8.23.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.12",
+    "@types/qrcode-terminal": "0.12.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/web-push": "3.6.4",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.3.0",
+    "pdfjs-dist": "6.5.438",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,151 @@
+/* Pocket design system. The official Timeless Sans file has two cuts on
+   STYL: 0 = Timeless Sans Grotesk, 100 = Timeless Sans. See public/licenses. */
+@font-face {
+  font-family: 'Timeless Sans';
+  src: url('../fonts/TimelessSansVF.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard Variable';
+  src: url('../fonts/PretendardVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 45 920;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --font-sans: 'Timeless Sans', 'Pretendard Variable', sans-serif;
+  --font-body-cut: 'STYL' 0;
+  --font-heading-cut: 'STYL' 100;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px; /* minimum for inputs: stops iOS zoom */
+  --text-md: 16px; /* iOS body */
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.5;
+
+  --weight-regular: 400;
+  --weight-ui: 450;
+  --weight-heading: 470;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* --- Spacing (4 px grid) ------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  --gutter: 20px;
+  --panel-inset: clamp(14px, 4.1vw, 20px);
+  --type-app: 1.5rem;       /* 24px, heading cut / 470 */
+  --type-screen: 1.125rem;  /* 18px, heading cut / 470 */
+  --type-title: 1rem;       /* 16px, body cut / 450 */
+  --type-prose: 1rem;       /* 16px, body cut / 400 */
+  --type-button: .9375rem;  /* 15px, body cut / 450 */
+  --type-meta: .8125rem;    /* 13px, body cut / 400 */
+  --type-time: .75rem;      /* 12px, body cut / 400 */
+
+  /* --- Radius ------------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* --- Sizes ------------------------------------------------------------- */
+  --tap: 44px; /* minimum tap target */
+  --topbar-h: 70px;
+  --content-max: 760px;
+
+  /* --- Safe areas (installed PWA with viewport-fit=cover) ------------------- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* --- Motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 180ms;
+  --duration-slow: 200ms;
+
+  --color-bg: light-dark(#ffffff, #111111);
+  --color-surface: light-dark(#f7f8fa, #1c1c1e);
+  --color-bubble: light-dark(#f2f3f5, #28282b);
+  --color-surface-2: var(--color-bubble);
+  --color-surface-raised: light-dark(#ffffff, #1c1c1e);
+  --color-border: light-dark(#e8eaed, #2c2c2e);
+  --color-border-strong: light-dark(#c7cbd3, #56565d);
+  --color-separator: var(--color-border);
+  --color-text: light-dark(#111111, #f5f5f5);
+  --color-text-2: light-dark(#6b7280, #a1a1aa);
+  --color-muted: light-dark(#9ca3af, #858590);
+  /* Never typeset labels or timestamps in the low-contrast raw muted tone. */
+  --color-text-3: light-dark(#636b76, #a1a1aa);
+  --color-text-inverse: light-dark(#ffffff, #111111);
+  --color-accent: var(--color-text);
+  --action-fill: light-dark(#111111, #f5f5f5);
+  --action-pressed: light-dark(#2c2c2e, #d8d8dc);
+  --action-on: light-dark(#ffffff, #111111);
+  --color-blue: light-dark(#007aff, #409cff);
+  /* Raw blue suits rules, checks and focus; light small text needs darker ink. */
+  --action-ink: light-dark(#0062cd, #409cff);
+  --action-tint: light-dark(#edf5ff, #1c314b);
+  --action-line: light-dark(#93bce6, #507aa4);
+  --model-alt: light-dark(#8251b9, #c4a2f1);
+  --color-accent-press: var(--action-pressed);
+  --color-accent-soft: var(--color-surface-2);
+  --color-on-accent: var(--action-on);
+  --signal-error: #ef4444;
+  --signal-warning: #f59e0b;
+  --color-signal: #34c759;
+  --color-danger: light-dark(#ae2d2d, #ffa3a3);
+  --color-danger-press: light-dark(#8c2222, #f18b8b);
+  --color-danger-soft: light-dark(#fff0f0, #362528);
+  --color-on-danger: light-dark(#ffffff, #301819);
+  --color-warning: light-dark(#8a5505, #ecc180);
+  --color-warning-soft: light-dark(#fff7e8, #342b1d);
+  --color-backdrop: light-dark(rgb(20 25 35 / .34), rgb(0 0 0 / .57));
+  --color-focus: var(--color-blue);
+  --color-press: light-dark(#f2f4f7, #26262a);
+  --shadow-float: 0 2px 14px rgb(23 32 46 / .08);
+  --shadow-drawer: 0 -6px 24px light-dark(rgb(21 32 49 / .08), rgb(0 0 0 / .34));
+  --shadow-1: none;
+  --shadow-2: 0 8px 24px rgb(0 0 0 / .14);
+  --topbar-bg: var(--color-bg);
+  --status-idle: var(--color-text-2);
+  --status-idle-soft: var(--color-surface-2);
+  --status-running: light-dark(#237038, #8bdda1);
+  --status-running-soft: light-dark(#edf8ef, #1c3324);
+  --status-suspended: light-dark(#825b24, #e3bd80);
+  --status-suspended-soft: light-dark(#f5eee1, #383023);
+  --status-errored: var(--color-danger);
+  --status-errored-soft: var(--color-danger-soft);
+  --status-interrupted: var(--color-text-2);
+  --status-interrupted-soft: var(--color-surface-2);
+  --status-aborted: var(--color-text-2);
+  --status-aborted-soft: var(--color-surface-2);
+  --status-unknown: var(--color-text-2);
+  --status-unknown-soft: var(--color-surface-2);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (min-width: 720px) { :root { --gutter: 32px; } }

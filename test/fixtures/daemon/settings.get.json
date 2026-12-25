@@ -1,0 +1,9 @@
+{
+  "defaultModel": {
+    "provider": "claude-code",
+    "modelId": "claude-opus-5-5",
+    "thinkingLevel": "xhigh",
+    "speed": "standard"
+  },
+  "defaultPermissionMode": "full-access"
+}

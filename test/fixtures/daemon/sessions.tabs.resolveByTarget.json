@@ -1,0 +1,9 @@
+{
+  "targetId": "demo-browser-tab",
+  "sessionId": "demo-review-id",
+  "ownership": "owned",
+  "url": "https://example.com",
+  "data": {
+    "title": ""
+  }
+}

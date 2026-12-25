@@ -1,0 +1,10 @@
+{
+  "role": "user",
+  "content": [
+    {
+      "type": "text",
+      "text": "A synthetic prompt"
+    }
+  ],
+  "timestamp": 0
+}

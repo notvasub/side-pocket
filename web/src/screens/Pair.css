@@ -1,0 +1,65 @@
+/* Pair screen. Tokens only. */
+
+.pair__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+}
+
+.pair__lead {
+  color: var(--color-text-2);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+}
+
+.pair__cmd {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.pair__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pair__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pair__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-2);
+}
+
+.pair__hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-3);
+}
+
+/* The code: big, monospace, uppercase. Font stays well above 16 px so iOS never zooms. */
+.pair .pair__field input.pair__code-input[type='text'] {
+  min-height: 56px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.pair .pair__field input.pair__code-input::placeholder {
+  color: var(--color-text-3);
+  opacity: 0.5;
+}
+
+.pair__form input:disabled {
+  opacity: 0.6;
+}

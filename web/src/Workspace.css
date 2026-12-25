@@ -1,0 +1,87 @@
+/* Compact screens retain the original document/flex layout. The wrappers only
+ * create boxes in a split workspace, so the detail doesn't remount on rotation. */
+.workspace,
+.workspace__master:not([hidden]),
+.workspace__detail:not([hidden]) { display: contents; }
+
+.workspace[data-layout='split'] {
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(272px, 28vw, 324px) minmax(0, 1fr);
+  min-inline-size: 0;
+  min-block-size: 100dvh;
+}
+
+.workspace[data-layout='split'] > .workspace__master {
+  display: flex;
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  block-size: 100dvh;
+  overflow: clip;
+  min-block-size: 0;
+  min-inline-size: 0;
+  background: var(--color-surface);
+  border-inline-end: 1px solid var(--color-separator);
+}
+
+.workspace[data-layout='split'] .sessions {
+  --gutter: 16px;
+  min-block-size: 0;
+}
+
+.workspace[data-layout='split'] .sessions__header,
+.workspace[data-layout='split'] .sessions__nav { position: static; background: transparent; }
+
+.workspace[data-layout='split'] .sessions__header .topbar { background: transparent; }
+.workspace[data-layout='split'] .sessions__header .topbar__inner { min-block-size: 59px; }
+
+.workspace[data-layout='split'] .sessions .sessions__search input {
+  background: var(--color-bg);
+}
+
+.workspace[data-layout='split'] .sessions__body {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: var(--space-3);
+  padding-block-start: var(--space-3);
+}
+
+.workspace[data-layout='split'] .sessions__group + .sessions__group { margin-block-start: var(--space-5); }
+
+.workspace[data-layout='split'] .session-row {
+  padding: var(--space-3) var(--space-2);
+  min-block-size: 56px;
+}
+
+.workspace[data-layout='split'] .session-row[aria-current='page'] {
+  background: var(--action-tint);
+  color: var(--action-ink);
+}
+
+.workspace[data-layout='split'] .sessions__nav {
+  flex: none;
+  border-block-start: 1px solid var(--color-separator);
+  padding-block: var(--space-2) calc(var(--space-2) + var(--safe-bottom));
+}
+
+.workspace[data-layout='split'] > .workspace__detail {
+  display: flex;
+  min-inline-size: 0;
+  --gutter: clamp(22px, 3vw, 34px);
+}
+
+.workspace__empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  padding: var(--gutter);
+}
+
+.workspace__empty h1 {
+  font-size: var(--type-screen);
+  font-weight: var(--weight-heading);
+  color: var(--color-text-2);
+}
